@@ -19,8 +19,8 @@ vim.keymap.set('i', '?', '?<c-g>u')
 -- Change directory to directory of current file
 vim.keymap.set('n', '<leader>cd', '<cmd>cd %:p:h<CR>', { desc = 'Change directory to current file' })
 
--- Accept spelling suggestions on the fly
--- TODO doesn't work yet? Doubly mapped?
+-- Accept spelling suggestions on the fly: fix the last misspelled word with the first suggestion.
+-- nvim-cmp also maps <C-l> (snippet jump) and falls back to this when there is no snippet.
 vim.keymap.set('i', '<C-l>', '<c-g>u<Esc>[s1z=`]a<c-g>u', { desc = 'Accept spelling suggestions on the fly' })
 
 -- 'j' and 'k' move a single line on the screen for wrapped sentences

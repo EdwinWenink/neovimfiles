@@ -99,9 +99,15 @@ vim.opt.cursorlineopt = 'number'
 -- Minimal number of screen lines to keep above and below the cursor.
 vim.opt.scrolloff = 10
 
--- Enable spelling. Yes, really.
-vim.opt.spell = true
+-- Enable spelling only for prose file types
 vim.opt.spelllang = 'en,nl'
+vim.api.nvim_create_autocmd('FileType', {
+  group = vim.api.nvim_create_augroup('prose-spelling', { clear = true }),
+  pattern = { 'markdown', 'tex', 'plaintex', 'text', 'gitcommit', 'mail', 'rst' },
+  callback = function()
+    vim.opt_local.spell = true
+  end,
+})
 
 -- Highlight search matches (<Esc> clears them, see lua/config/keymaps.lua)
 vim.opt.hlsearch = true
@@ -766,9 +772,12 @@ require('lazy').setup({
           --
           -- <c-l> will move you to the right of each of the expansion locations.
           -- <c-h> is similar, except moving you backwards.
-          ['<C-l>'] = cmp.mapping(function()
+          -- Falls back to the spelling correction mapping in lua/config/keymaps.lua
+          ['<C-l>'] = cmp.mapping(function(fallback)
             if luasnip.expand_or_locally_jumpable() then
               luasnip.expand_or_jump()
+            else
+              fallback()
             end
           end, { 'i', 's' }),
           ['<C-h>'] = cmp.mapping(function()
