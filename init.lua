@@ -106,8 +106,8 @@ vim.opt.spelllang = 'en,nl'
 -- Highlight search matches (<Esc> clears them, see lua/config/keymaps.lua)
 vim.opt.hlsearch = true
 
--- Minimal statusline: path, modified flag, git branch and line:col
-vim.opt.statusline = " %f %m%=%{get(b:,'gitsigns_head','')}  %l:%v "
+-- Minimal statusline: path, modified flag, git branch + diff summary and line:col
+vim.opt.statusline = " %f %m%=%{get(b:,'gitsigns_head','')} %{get(b:,'gitsigns_status','')}  %l:%v "
 
 -- Only show a single status line on bottom of screen for the active window
 vim.opt.laststatus = 3
