@@ -70,7 +70,7 @@ vim.opt.ignorecase = true
 vim.opt.smartcase = true
 
 -- Keep signcolumn on by default
-vim.opt.signcolumn = 'yes'
+vim.opt.signcolumn = 'number'
 
 -- Decrease update time
 vim.opt.updatetime = 250
@@ -94,6 +94,7 @@ vim.opt.inccommand = 'split'
 
 -- Show which line your cursor is on
 vim.opt.cursorline = true
+vim.opt.cursorlineopt = 'number'
 
 -- Minimal number of screen lines to keep above and below the cursor.
 vim.opt.scrolloff = 10
@@ -104,6 +105,9 @@ vim.opt.spelllang = 'en,nl'
 
 -- Highlight search matches (<Esc> clears them, see lua/config/keymaps.lua)
 vim.opt.hlsearch = true
+
+-- Only show a single status line on bottom of screen for the active window
+vim.opt.laststatus = 3
 
 -- [[ Basic Keymaps ]]
 --  General mappings live in lua/config/keymaps.lua
