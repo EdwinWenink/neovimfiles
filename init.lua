@@ -98,6 +98,10 @@ vim.opt.cursorline = true
 -- Minimal number of screen lines to keep above and below the cursor.
 vim.opt.scrolloff = 10
 
+-- Enable spelling. Yes, really.
+vim.opt.spell = true
+vim.opt.spelllang = 'en,nl'
+
 -- [[ Basic Keymaps ]]
 --  See `:help vim.keymap.set()`
 -- TODO make a separate file with mappings
