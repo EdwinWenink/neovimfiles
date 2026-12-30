@@ -70,7 +70,7 @@ vim.opt.ignorecase = true
 vim.opt.smartcase = true
 
 -- Keep signcolumn on by default
-vim.opt.signcolumn = 'number'
+vim.opt.signcolumn = 'yes'
 
 -- Decrease update time
 vim.opt.updatetime = 250
@@ -797,16 +797,31 @@ require('lazy').setup({
       }
     end,
   },
-
   {
     'catppuccin/nvim',
     name = 'catppuccin',
+    lazy = true,
+    --priority = 1001,
+    --init = function()
+    --vim.cmd.colorscheme 'catppuccin-latte'
+    --end,
+  },
+  {
+    'zenbones-theme/zenbones.nvim',
+    -- Optionally install Lush. Allows for more configuration or extending the colorscheme
+    -- If you don't want to install lush, make sure to set g:zenbones_compat = 1
+    -- In Vim, compat mode is turned on as Lush only works in Neovim.
+    dependencies = 'rktjmp/lush.nvim',
+    lazy = false,
     priority = 1000,
-    init = function()
-      vim.cmd.colorscheme 'catppuccin-latte'
+    config = function()
+      vim.g.zenbones_darken_comments = 45
+      vim.g.zenbones_darken_noncurrent_window = true
+      vim.o.background = 'light'
+      vim.g.lightness = 'dim'
+      vim.cmd.colorscheme 'zenbones'
     end,
   },
-
   -- Highlight todo, notes, etc in comments
   { 'folke/todo-comments.nvim', event = 'VimEnter', dependencies = { 'nvim-lua/plenary.nvim' }, opts = { signs = false } },
 
